@@ -15,6 +15,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@matter/nodejs@0.16.10": "patches/@matter%2Fnodejs@0.16.10.patch",
+  },
   "packages": {
     "@matter/general": ["@matter/general@0.16.10", "", { "dependencies": { "@noble/curves": "^2.0.1" } }, "sha512-/qytvaxvDDhEdHLaEoxlEFVBWg982jL+XXvOmAFgIv92yGDQvN4U+VcNW7S5dueJuv/L+gi0zDqhl8LUzHHAlg=="],
 

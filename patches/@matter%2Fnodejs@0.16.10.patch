@@ -1,0 +1,18 @@
+diff --git a/node_modules/@matter/nodejs/.bun-tag-7b72c00e577068ca b/.bun-tag-7b72c00e577068ca
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/dist/esm/storage/fs/StorageBackendDisk.js b/dist/esm/storage/fs/StorageBackendDisk.js
+index 3c51a849abe7b3fc17ca414a350272727dfc385c..ac92591ea51dec445810362389d72f77eca1ee88 100644
+--- a/dist/esm/storage/fs/StorageBackendDisk.js
++++ b/dist/esm/storage/fs/StorageBackendDisk.js
+@@ -199,6 +199,10 @@ class StorageBackendDisk extends Storage {
+       }
+       await handle.close();
+     }
++    if (process.platform === "win32") {
++      const { rm } = await import("node:fs/promises");
++      await rm(filepath, { force: true });
++    }
+     await rename(tmpName, filepath);
+   }
+   /**

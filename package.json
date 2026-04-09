@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "@matter/main": "^0.16.10"
+  },
+  "patchedDependencies": {
+    "@matter/nodejs@0.16.10": "patches/@matter%2Fnodejs@0.16.10.patch"
   }
 }

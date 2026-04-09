@@ -85,6 +85,7 @@ src/
 ## Known Issues / TODOs
 
 - **Bun Windows: `#` subpath imports broken** — Bun on Windows can't resolve `#` subpath imports in `@matter/main`, forcing us to run in WSL2. Tracked at https://github.com/oven-sh/bun/issues/26069
+- **Bun Windows: `EPERM` on atomic file rename** — `matter.js` `StorageBackendDisk` writes a `.tmp` file then renames over the target. On Windows, `rename()` fails with `EPERM` when the target already exists. Patched in `@matter/nodejs` (`patches/@matter%2Fnodejs@0.16.10.patch`) to `rm` the target before renaming.
 - **Docker Desktop: host networking doesn't expose mirrored interfaces** — `network_mode: host` in Docker Desktop doesn't give containers the LAN IP, so mDNS can't reach the network. Tracked at https://forums.docker.com/t/host-networking-not-working-on-docker-desktop-in-wsl2-with-mirrored-mode/147994
 - **Standalone Windows exe** — once the Bun Windows bug above is fixed, use `bun build --compile src/index.ts --outfile signalrgb-bridge.exe` to ship a single executable. This would eliminate the WSL2/mirrored networking/systemd setup entirely — just run the exe natively or as a Windows service.
 - **(P1) ColorControl** — map to Solid Color presets for colour control via voice
