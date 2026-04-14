@@ -1,5 +1,11 @@
 {
   "name": "signalrgb-bridge",
+  "author": {
+    "name": "Joshua Tyler-Jones",
+    "url": "https://github.com/J15t98J"
+  },
+  "version": "0.1",
+  "repository": {"url": "https://github.com/J15t98J/signalrgb-bridge"},
   "module": "src/index.ts",
   "type": "module",
   "private": true,

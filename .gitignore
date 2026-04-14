@@ -2,9 +2,11 @@
 node_modules
 
 # output
-out
-dist
+out/
+dist/
+build/
 *.tgz
+/*.exe
 
 # code coverage
 coverage
